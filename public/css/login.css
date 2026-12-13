@@ -1,0 +1,143 @@
+
+/* ==========================================
+   AUTHENTICATION / LOGIN
+========================================== */
+
+.login-page {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 12px 40px rgba(24, 39, 75, 0.09);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 38px;
+}
+
+.login-brand h1 {
+    font-size: 19px;
+    color: var(--text);
+}
+
+.login-brand p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.login-heading {
+    margin-bottom: 26px;
+}
+
+.login-heading h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-card .form-group {
+    margin-bottom: 19px;
+}
+
+.login-card .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.login-card .form-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+}
+
+.login-card .form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
+}
+
+.login-button {
+    width: 100%;
+    min-height: 45px;
+    margin-top: 8px;
+}
+
+.login-error {
+    color: var(--danger);
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 4px;
+}
+
+.login-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+.topbar-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-user {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.logout-button {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .login-card {
+        padding: 26px 22px;
+    }
+
+    .topbar-account {
+        gap: 8px;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+}

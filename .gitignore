@@ -1,0 +1,40 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and database backups
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Development backup files
+*.backup.*
+*.patch-backup.*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Pre-authentication development backups
+*.pre-auth-backup.js
+*.pre-auth-integration-backup.js

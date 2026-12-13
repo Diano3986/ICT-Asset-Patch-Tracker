@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ICT Asset and Patch Management Tracker">
+    <title>ICT Asset & Patch Tracker</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/auth-client.js" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">IT</div>
+                <div>
+                    <h2>ICT Tracker</h2>
+                    <span>Asset Management</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="overview">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </button>
+
+                <button class="nav-item" data-page="assets">
+                    <span class="nav-icon">▣</span>
+                    <span>Asset Inventory</span>
+                </button>
+
+                <button class="nav-item" data-page="patches">
+                    <span class="nav-icon">⬡</span>
+                    <span>Patch Management</span>
+                </button>
+
+                <button class="nav-item" data-page="backups">
+                    <span class="nav-icon">◫</span>
+                    <span>Backup Monitoring</span>
+                </button>
+
+                <button class="nav-item" data-page="maintenance">
+                    <span class="nav-icon">⚙</span>
+                    <span>Maintenance</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>System connected</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <p class="topbar-label">ICT MANAGEMENT SYSTEM</p>
+                    <h1 id="pageHeading">Overview</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="environment-label">DEMO ENVIRONMENT</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- OVERVIEW PAGE -->
+                <section class="page active" id="page-overview">
+                    <div class="welcome-section">
+                        <div>
+                            <h2>Dashboard Overview</h2>
+                            <p>Monitor your ICT assets and patch compliance.</p>
+                        </div>
+                        <button class="btn btn-secondary" id="refreshDashboard">
+                            ↻ Refresh
+                        </button>
+                    </div>
+
+                    <div class="demo-notice">
+                        <strong>Demonstration environment:</strong>
+                        The initial records are fictional sample data for testing.
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Total Assets</span>
+                                <span class="stat-icon blue">▣</span>
+                            </div>
+                            <h2 id="totalAssets">—</h2>
+                            <p>Registered assets</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Active Assets</span>
+                                <span class="stat-icon green">✓</span>
+                            </div>
+                            <h2 id="activeAssets">—</h2>
+                            <p>Currently active</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Pending Patches</span>
+                                <span class="stat-icon orange">◷</span>
+                            </div>
+                            <h2 id="pendingPatches">—</h2>
+                            <p>Awaiting installation</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Failed Backups</span>
+                                <span class="stat-icon red">!</span>
+                            </div>
+                            <h2 id="failedBackups">—</h2>
+                            <p>Require attention</p>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Patch Overview</h3>
+                                    <p>Current patch assignment status</p>
+                                </div>
+                                <button class="text-button" data-go="patches">
+                                    View patches →
+                                </button>
+                            </div>
+
+                            <div class="patch-overview-grid">
+                                <div class="mini-stat">
+                                    <span>Total patches</span>
+                                    <strong id="overviewTotalPatches">—</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Installed</span>
+                                    <strong class="text-success" id="overviewInstalled">—</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Pending</span>
+                                    <strong class="text-warning" id="overviewPending">—</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Failed</span>
+                                    <strong class="text-danger" id="overviewFailed">—</strong>
+                                </div>
+                            </div>
+
+                            <div class="compliance-section">
+                                <div class="compliance-heading">
+                                    <span>Patch compliance</span>
+                                    <strong id="overviewCompliance">0%</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="overviewComplianceBar"></div>
+                                </div>
+                                <p class="muted-text">Installed assignments as a percentage of all assignments.</p>
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p>Common management tasks</p>
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+                                <button class="quick-action" data-action="add-asset">
+                                    <span class="quick-action-icon blue">＋</span>
+                                    <span>
+                                        <strong>Register asset</strong>
+                                        <small>Add a computer or device</small>
+                                    </span>
+                                </button>
+
+                                <button class="quick-action" data-action="add-patch">
+                                    <span class="quick-action-icon purple">＋</span>
+                                    <span>
+                                        <strong>Register patch</strong>
+                                        <small>Add a software update</small>
+                                    </span>
+                                </button>
+
+                                <button class="quick-action" data-go="assets">
+                                    <span class="quick-action-icon green">▤</span>
+                                    <span>
+                                        <strong>View inventory</strong>
+                                        <small>Manage registered assets</small>
+                                    </span>
+                                </button>
+
+                                <button class="quick-action" data-go="patches">
+                                    <span class="quick-action-icon orange">⬡</span>
+                                    <span>
+                                        <strong>Manage patches</strong>
+                                        <small>Track patch assignments</small>
+                                    </span>
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- ASSET INVENTORY PAGE -->
+                <section class="page" id="page-assets">
+                    <div class="page-toolbar">
+                        <div>
+                            <h2>Asset Inventory</h2>
+                            <p>Register, search and manage ICT equipment.</p>
+                        </div>
+                        <button class="btn btn-primary" id="addAssetBtn">
+                            ＋ Add Asset
+                        </button>
+                    </div>
+
+                    <section class="panel">
+                        <div class="table-toolbar">
+                            <input type="search" id="assetSearch" class="search-input" placeholder="Search assets...">
+
+                            <select id="assetStatusFilter" class="filter-select">
+                                <option value="">All statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Under Maintenance">Under Maintenance</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Asset Tag</th>
+                                        <th>Hostname</th>
+                                        <th>Device Type</th>
+                                        <th>Assigned User</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assetsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">Loading assets...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer" id="assetTableFooter"></div>
+                    </section>
+                </section>
+
+                <!-- PATCH MANAGEMENT PAGE -->
+                <section class="page" id="page-patches">
+                    <div class="page-toolbar">
+                        <div>
+                            <h2>Patch Management</h2>
+                            <p>Track software updates and their installation status across assets.</p>
+                        </div>
+                        <button class="btn btn-primary" id="addPatchBtn">
+                            ＋ Add Patch
+                        </button>
+                    </div>
+
+                    <div class="stats-grid patch-stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Total Patches</span>
+                                <span class="stat-icon blue">⬡</span>
+                            </div>
+                            <h2 id="patchTotal">—</h2>
+                            <p>Registered updates</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Installed</span>
+                                <span class="stat-icon green">✓</span>
+                            </div>
+                            <h2 id="patchInstalled">—</h2>
+                            <p>Successful assignments</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Pending</span>
+                                <span class="stat-icon orange">◷</span>
+                            </div>
+                            <h2 id="patchPending">—</h2>
+                            <p>Awaiting installation</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Failed</span>
+                                <span class="stat-icon red">!</span>
+                            </div>
+                            <h2 id="patchFailed">—</h2>
+                            <p>Unsuccessful assignments</p>
+                        </article>
+                    </div>
+
+                    <section class="panel">
+                        <div class="compliance-section patch-compliance">
+                            <div class="compliance-heading">
+                                <div>
+                                    <strong>Patch Compliance</strong>
+                                    <p class="muted-text">Percentage of assigned patches successfully installed.</p>
+                                </div>
+                                <strong class="compliance-number" id="patchCompliance">0%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="patchComplianceBar"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel patch-list-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Registered Patches</h3>
+                                <p>Manage patches and view their asset assignments.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <input type="search" id="patchSearch" class="search-input" placeholder="Search patch code or title...">
+
+                            <select id="patchSeverityFilter" class="filter-select">
+                                <option value="">All severities</option>
+                                <option value="Critical">Critical</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patch Code</th>
+                                        <th>Patch Title</th>
+                                        <th>Severity</th>
+                                        <th>Release Date</th>
+                                        <th>Assigned</th>
+                                        <th>Pending</th>
+                                        <th>Installed</th>
+                                        <th>Failed</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patchesTableBody">
+                                    <tr>
+                                        <td colspan="9" class="empty-state">Loading patches...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer" id="patchTableFooter"></div>
+                    </section>
+
+                    <section class="panel assignments-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Patch Assignments</h3>
+                                <p>View and update patch status for individual assets.</p>
+                            </div>
+                            <button class="btn btn-secondary" id="assignPatchBtn">
+                                ＋ Assign Patch
+                            </button>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <input type="search" id="assignmentSearch" class="search-input" placeholder="Search asset or patch...">
+
+                            <select id="assignmentStatusFilter" class="filter-select">
+                                <option value="">All statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Installed">Installed</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Patch</th>
+                                        <th>Severity</th>
+                                        <th>Status</th>
+                                        <th>Installation Date</th>
+                                        <th>Notes</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assignmentsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">Loading assignments...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer" id="assignmentTableFooter"></div>
+                    </section>
+                </section>
+
+                <!-- BACKUP MONITORING PAGE -->
+                <section class="page" id="page-backups">
+                    <div class="page-toolbar">
+                        <div>
+                            <h2>Backup Monitoring</h2>
+                            <p>Review backup verification records and identify assets requiring attention.</p>
+                        </div>
+                        <button class="btn btn-primary" id="addBackupBtn">
+                            ＋ Record Backup
+                        </button>
+                    </div>
+
+                    <div class="demo-notice">
+                        <strong>Monitoring note:</strong>
+                        These records track manually recorded backup checks. The application does not execute backups.
+                        A backup is considered overdue when no successful check exists within the last 7 days.
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Total Checks</span>
+                                <span class="stat-icon blue">◫</span>
+                            </div>
+                            <h2 id="backupTotalChecks">—</h2>
+                            <p>Recorded backup checks</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Successful</span>
+                                <span class="stat-icon green">✓</span>
+                            </div>
+                            <h2 id="backupSuccessful">—</h2>
+                            <p>Successful checks recorded</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Failed</span>
+                                <span class="stat-icon red">!</span>
+                            </div>
+                            <h2 id="backupFailed">—</h2>
+                            <p>Failed checks recorded</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Overdue Assets</span>
+                                <span class="stat-icon orange">◷</span>
+                            </div>
+                            <h2 id="backupOverdueAssets">—</h2>
+                            <p>Without a recent successful check</p>
+                        </article>
+                    </div>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Backup History</h3>
+                                <p>Recorded backup checks across registered ICT assets.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <input type="search" id="backupSearch" class="search-input" placeholder="Search asset, department or notes...">
+
+                            <select id="backupStatusFilter" class="filter-select">
+                                <option value="">All statuses</option>
+                                <option value="Successful">Successful</option>
+                                <option value="Failed">Failed</option>
+                                <option value="Overdue">Overdue</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Device Type</th>
+                                        <th>Department</th>
+                                        <th>Backup Date</th>
+                                        <th>Status</th>
+                                        <th>Verified By</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="backupsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">Loading backup records...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer" id="backupTableFooter"></div>
+                    </section>
+                </section>
+
+                <!-- MAINTENANCE PAGE -->
+                <section class="page" id="page-maintenance">
+                    <div class="page-toolbar">
+                        <div>
+                            <h2>Maintenance Management</h2>
+                            <p>Track equipment maintenance, repairs and service activities.</p>
+                        </div>
+                        <button class="btn btn-primary" id="addMaintenanceBtn">
+                            ＋ Add Maintenance
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Total Records</span>
+                                <span class="stat-icon blue">⚙</span>
+                            </div>
+                            <h2 id="maintenanceTotalRecords">—</h2>
+                            <p>Recorded maintenance activities</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Completed</span>
+                                <span class="stat-icon green">✓</span>
+                            </div>
+                            <h2 id="maintenanceCompleted">—</h2>
+                            <p>Completed maintenance activities</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>In Progress</span>
+                                <span class="stat-icon orange">◷</span>
+                            </div>
+                            <h2 id="maintenanceInProgress">—</h2>
+                            <p>Currently being handled</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-heading">
+                                <span>Pending</span>
+                                <span class="stat-icon red">!</span>
+                            </div>
+                            <h2 id="maintenancePending">—</h2>
+                            <p>Awaiting maintenance</p>
+                        </article>
+                    </div>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Maintenance History</h3>
+                                <p>View and manage recorded maintenance activities.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <input type="search" id="maintenanceSearch" class="search-input" placeholder="Search asset, technician or description...">
+
+                            <select id="maintenanceStatusFilter" class="filter-select">
+                                <option value="">All statuses</option>
+                                <option value="Completed">Completed</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Device Type</th>
+                                        <th>Maintenance Date</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="maintenanceTableBody">
+                                    <tr>
+                                        <td colspan="8" class="empty-state">
+                                            Loading maintenance records...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer" id="maintenanceTableFooter"></div>
+                    </section>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ASSET MODAL -->
+    <div class="modal-overlay" id="assetModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <div>
+                    <h2 id="assetModalTitle">Register Asset</h2>
+                    <p>Add or update an ICT asset.</p>
+                </div>
+                <button class="modal-close" data-close="assetModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="assetForm">
+                <input type="hidden" id="assetId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="assetTag">Asset Tag *</label>
+                        <input id="assetTag" name="asset_tag" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hostname">Hostname *</label>
+                        <input id="hostname" name="hostname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deviceType">Device Type *</label>
+                        <select id="deviceType" name="device_type" required>
+                            <option value="">Select device type</option>
+                            <option>Desktop</option>
+                            <option>Laptop</option>
+                            <option>Server</option>
+                            <option>Printer</option>
+                            <option>Network Device</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer</label>
+                        <input id="manufacturer" name="manufacturer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model">Model</label>
+                        <input id="model" name="model">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serialNumber">Serial Number</label>
+                        <input id="serialNumber" name="serial_number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operatingSystem">Operating System</label>
+                        <input id="operatingSystem" name="operating_system">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="osVersion">OS Version</label>
+                        <input id="osVersion" name="os_version">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ipAddress">IP Address</label>
+                        <input id="ipAddress" name="ip_address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignedUser">Assigned User</label>
+                        <input id="assignedUser" name="assigned_user">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input id="department" name="department">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input id="location" name="location">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="purchaseDate">Purchase Date</label>
+                        <input type="date" id="purchaseDate" name="purchase_date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="warrantyExpiry">Warranty Expiry</label>
+                        <input type="date" id="warrantyExpiry" name="warranty_expiry">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assetStatus">Status</label>
+                        <select id="assetStatus" name="status">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                            <option>Under Maintenance</option>
+                            <option>Retired</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="assetNotes">Notes</label>
+                        <textarea id="assetNotes" name="notes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="assetModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveAssetBtn">Save Asset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PATCH MODAL -->
+    <div class="modal-overlay" id="patchModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 id="patchModalTitle">Register Patch</h2>
+                    <p>Add or update a software patch record.</p>
+                </div>
+                <button class="modal-close" data-close="patchModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="patchForm">
+                <input type="hidden" id="patchId">
+
+                <div class="form-group">
+                    <label for="patchCode">Patch Code *</label>
+                    <input id="patchCode" required placeholder="e.g. KB5001234">
+                </div>
+
+                <div class="form-group">
+                    <label for="patchTitle">Patch Title *</label>
+                    <input id="patchTitle" required placeholder="Enter patch title">
+                </div>
+
+                <div class="form-group">
+                    <label for="patchSeverity">Severity *</label>
+                    <select id="patchSeverity" required>
+                        <option value="">Select severity</option>
+                        <option>Critical</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="patchReleaseDate">Release Date</label>
+                    <input type="date" id="patchReleaseDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="patchDescription">Description</label>
+                    <textarea id="patchDescription" rows="4"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="patchModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="savePatchBtn">Save Patch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ASSIGN PATCH MODAL -->
+    <div class="modal-overlay" id="assignmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>Assign Patch</h2>
+                    <p>Assign a registered patch to an asset.</p>
+                </div>
+                <button class="modal-close" data-close="assignmentModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="assignmentForm">
+                <div class="form-group">
+                    <label for="assignmentAsset">Select Asset *</label>
+                    <select id="assignmentAsset" required>
+                        <option value="">Choose an asset</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="assignmentPatch">Select Patch *</label>
+                    <select id="assignmentPatch" required>
+                        <option value="">Choose a patch</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="assignmentNotes">Notes</label>
+                    <textarea id="assignmentNotes" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="assignmentModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveAssignmentBtn">Assign Patch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- UPDATE ASSIGNMENT MODAL -->
+    <div class="modal-overlay" id="updateAssignmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>Update Patch Status</h2>
+                    <p id="updateAssignmentDescription">Update the installation status.</p>
+                </div>
+                <button class="modal-close" data-close="updateAssignmentModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="updateAssignmentForm">
+                <input type="hidden" id="updateAssignmentId">
+
+                <div class="form-group">
+                    <label for="updateAssignmentStatus">Status *</label>
+                    <select id="updateAssignmentStatus" required>
+                        <option>Pending</option>
+                        <option>Installed</option>
+                        <option>Failed</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="installationDateGroup">
+                    <label for="installationDate">Installation Date</label>
+                    <input type="date" id="installationDate">
+                    <small class="muted-text">Required when the status is Installed.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="updateAssignmentNotes">Notes</label>
+                    <textarea id="updateAssignmentNotes" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="updateAssignmentModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="updateAssignmentBtn">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PATCH DETAILS MODAL -->
+    <div class="modal-overlay" id="patchDetailsModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <div>
+                    <h2 id="patchDetailsTitle">Patch Details</h2>
+                    <p id="patchDetailsSubtitle">Assigned assets and installation status.</p>
+                </div>
+                <button class="modal-close" data-close="patchDetailsModal" aria-label="Close">×</button>
+            </div>
+
+            <div id="patchDetailsContent">
+                <p class="empty-state">Loading patch details...</p>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" data-close="patchDetailsModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAINTENANCE RECORD MODAL -->
+    <div class="modal-overlay" id="maintenanceModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <div>
+                    <h2 id="maintenanceModalTitle">Add Maintenance Record</h2>
+                    <p>Record maintenance performed on an ICT asset.</p>
+                </div>
+                <button class="modal-close" data-close="maintenanceModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="maintenanceForm">
+                <input type="hidden" id="maintenanceId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="maintenanceAsset">Select Asset *</label>
+                        <select id="maintenanceAsset" required>
+                            <option value="">Choose an asset</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maintenanceDate">Maintenance Date *</label>
+                        <input type="date" id="maintenanceDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maintenanceType">Maintenance Type *</label>
+                        <select id="maintenanceType" required>
+                            <option value="">Select maintenance type</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Repair">Repair</option>
+                            <option value="Inspection">Inspection</option>
+                            <option value="Network">Network</option>
+                            <option value="Preventive Maintenance">Preventive Maintenance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maintenanceTechnician">Technician</label>
+                        <input type="text" id="maintenanceTechnician" placeholder="Enter technician name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maintenanceStatus">Status *</label>
+                        <select id="maintenanceStatus" required>
+                            <option value="Completed">Completed</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="maintenanceDescription">Description *</label>
+                        <textarea id="maintenanceDescription" rows="4" required placeholder="Describe the maintenance activity performed or required..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="maintenanceModal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveMaintenanceBtn">
+                        Save Maintenance Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BACKUP RECORD MODAL -->
+    <div class="modal-overlay" id="backupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>Record Backup Check</h2>
+                    <p>Record the result of a backup verification.</p>
+                </div>
+                <button class="modal-close" data-close="backupModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="backupForm">
+                <div class="form-group">
+                    <label for="backupAsset">Select Asset *</label>
+                    <select id="backupAsset" required>
+                        <option value="">Choose an asset</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="backupDate">Backup Date *</label>
+                    <input type="date" id="backupDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="backupStatus">Backup Status *</label>
+                    <select id="backupStatus" required>
+                        <option value="Successful">Successful</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="backupVerifiedBy">Verified By</label>
+                    <input type="text" id="backupVerifiedBy" placeholder="Enter technician name">
+                </div>
+
+                <div class="form-group">
+                    <label for="backupNotes">Notes</label>
+                    <textarea id="backupNotes" rows="3" placeholder="Optional verification notes"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="backupModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBackupBtn">Save Backup Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+</body>
+</html>

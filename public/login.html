@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure login for ICT Asset & Patch Tracker">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Login | ICT Asset & Patch Tracker</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <section class="login-card" aria-labelledby="loginTitle">
+
+            <div class="login-brand">
+                <div class="brand-icon" aria-hidden="true">IT</div>
+
+                <div>
+                    <h1>ICT Tracker</h1>
+                    <p>Asset Management System</p>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <h2 id="loginTitle">Welcome back</h2>
+                <p>Sign in to access the management dashboard.</p>
+            </div>
+
+            <form id="loginForm" autocomplete="on">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <p
+                    id="loginError"
+                    class="login-error"
+                    role="alert"
+                    aria-live="polite"
+                ></p>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="btn btn-primary login-button"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                ICT Asset & Patch Tracker
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
